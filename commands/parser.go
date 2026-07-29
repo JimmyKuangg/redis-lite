@@ -16,7 +16,7 @@ func ParseCommand(input string) (data.Command, error) {
 	}
 
 	if len(args) == 0 {
-		return command, fmt.Errorf("Please enter a command")
+		return command, fmt.Errorf("please enter a command")
 	}
 
 	return data.Command{

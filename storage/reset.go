@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 )
 
-func ResetAOF() error {
+func ResetAOF() (err error) {
 	storageMu.Lock()
 	defer storageMu.Unlock()
 
@@ -15,7 +15,11 @@ func ResetAOF() error {
 		return err
 	}
 
-	defer file.Close()
+	defer func() {
+		if closeErr := file.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
 
 	return nil
 }

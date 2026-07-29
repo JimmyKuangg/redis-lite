@@ -18,7 +18,10 @@ func Replay(db *data.Database) error {
 	if err != nil {
 		return fmt.Errorf("error opening aof file: %w", err)
 	}
-	defer file.Close()
+
+	defer func() {
+		_ = file.Close()
+	}()
 
 	scanner := bufio.NewScanner(file)
 	var cmdsRan int

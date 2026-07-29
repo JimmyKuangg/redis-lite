@@ -43,7 +43,10 @@ func ensureFile(path string) error {
 	if err != nil {
 		return fmt.Errorf("error during init: %w", err)
 	}
-	defer file.Close()
+
+	defer func() {
+		_ = file.Close()
+	}()
 
 	return nil
 }
