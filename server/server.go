@@ -3,10 +3,11 @@ package server
 import (
 	"fmt"
 	"net"
+	"time"
+
 	"redis-lite/commands"
 	"redis-lite/data"
 	"redis-lite/storage"
-	"time"
 )
 
 func NewServer() (*Server, error) {
@@ -53,7 +54,9 @@ func (s *Server) Start() {
 }
 
 func (s *Server) handleConnection(conn net.Conn) {
-	defer conn.Close()
+	defer func() {
+		_ = conn.Close()
+	}()
 
 	buffer := make([]byte, 1024)
 

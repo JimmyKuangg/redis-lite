@@ -3,9 +3,10 @@ package commands
 import (
 	"errors"
 	"fmt"
-	"redis-lite/data"
 	"strconv"
 	"strings"
+
+	"redis-lite/data"
 )
 
 func ExecuteCommand(db *data.Database, cmd data.Command) (string, error) {

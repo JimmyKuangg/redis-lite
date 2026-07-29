@@ -5,25 +5,30 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"redis-lite/data"
 	"strings"
 	"sync"
 	"time"
+
+	"redis-lite/data"
 )
 
 var storageMu sync.Mutex
 
-func WriteSnapshot(snapshot map[string]data.Entry) error {
+func WriteSnapshot(snapshot map[string]data.Entry) (err error) {
 	storageMu.Lock()
 	defer storageMu.Unlock()
 
 	snapshotPath := filepath.Join(storageDir, snapshotFile)
-	file, err := os.OpenFile(snapshotPath, os.O_WRONLY|os.O_TRUNC, 0644)
+	file, err := os.OpenFile(snapshotPath, os.O_WRONLY|os.O_TRUNC, 0o644)
 	if err != nil {
 		return err
 	}
 
-	defer file.Close()
+	defer func() {
+		if closeErr := file.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
 
 	fmt.Printf("Writing %d lines to snapshot file...\n", len(snapshot))
 	for key, entry := range snapshot {
@@ -50,7 +55,9 @@ func LoadSnapshot() (map[string]data.Entry, error) {
 		return snapshot, err
 	}
 
-	defer file.Close()
+	defer func() {
+		_ = file.Close()
+	}()
 
 	scanner := bufio.NewScanner(file)
 
