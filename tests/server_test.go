@@ -3,10 +3,11 @@ package tests
 import (
 	"fmt"
 	"net"
-	"redis-lite/server"
 	"sync"
 	"testing"
 	"time"
+
+	"redis-lite/server"
 )
 
 func TestServerStress(t *testing.T) {

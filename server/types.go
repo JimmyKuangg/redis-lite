@@ -1,8 +1,9 @@
 package server
 
 import (
-	"redis-lite/data"
 	"sync"
+
+	"redis-lite/data"
 )
 
 type Server struct {

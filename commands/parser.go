@@ -2,8 +2,9 @@ package commands
 
 import (
 	"fmt"
-	"redis-lite/data"
 	"strings"
+
+	"redis-lite/data"
 )
 
 func ParseCommand(input string) (data.Command, error) {
@@ -19,7 +20,7 @@ func ParseCommand(input string) (data.Command, error) {
 	}
 
 	return data.Command{
-		Name: strings.ToUpper((args[0])),
+		Name: strings.ToUpper(args[0]),
 		Args: args[1:],
 	}, nil
 }

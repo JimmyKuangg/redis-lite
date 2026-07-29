@@ -9,9 +9,7 @@ import (
 	"time"
 )
 
-var (
-	ErrKeyNotFound = errors.New("key does not exist")
-)
+var ErrKeyNotFound = errors.New("key does not exist")
 
 func (db *Database) Set(key, val string) {
 	db.mu.Lock()

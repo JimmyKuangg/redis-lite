@@ -5,9 +5,10 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
+
 	"redis-lite/commands"
 	"redis-lite/data"
-	"strings"
 )
 
 func Replay(db *data.Database) error {

@@ -13,7 +13,7 @@ const (
 )
 
 func Init() error {
-	err := os.MkdirAll(storageDir, 0755)
+	err := os.MkdirAll(storageDir, 0o755)
 	if err != nil {
 		return fmt.Errorf("error creating redislite directory: %w", err)
 	}
@@ -38,7 +38,7 @@ func ensureFile(path string) error {
 	file, err := os.OpenFile(
 		path,
 		os.O_CREATE|os.O_RDWR,
-		0644,
+		0o644,
 	)
 	if err != nil {
 		return fmt.Errorf("error during init: %w", err)

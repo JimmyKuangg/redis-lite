@@ -14,7 +14,7 @@ func Append(command string) error {
 	file, err := os.OpenFile(
 		aofPath,
 		os.O_APPEND|os.O_WRONLY,
-		0644,
+		0o644,
 	)
 	if err != nil {
 		return err

@@ -3,10 +3,11 @@ package server
 import (
 	"fmt"
 	"net"
+	"time"
+
 	"redis-lite/commands"
 	"redis-lite/data"
 	"redis-lite/storage"
-	"time"
 )
 
 func NewServer() (*Server, error) {
